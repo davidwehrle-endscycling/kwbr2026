@@ -1,0 +1,33 @@
+:root{
+  --navy:#002343; --teal:#009999; --yellow:#EFC718; --asphalt:#333333; --grey:#6B6B6B; --rule:#D9D9D9;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:var(--asphalt)}
+body{font-family:Merriweather,Georgia,serif;font-size:15px;line-height:1.45;-webkit-text-size-adjust:100%}
+#app{max-width:520px;margin:0 auto;padding:max(10px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}
+img.banner,img.footerband{display:block;width:100%;height:auto}
+img.footerband{margin-top:18px}
+.titleband{margin:6px 0 8px;padding:9px 10px;background:var(--teal);color:#fff;text-align:center;
+  font:700 20px/1.25 Montserrat,Arial,sans-serif;border-bottom:4px solid var(--yellow)}
+a{color:var(--teal)}
+.back{display:inline-block;font:700 14px Montserrat,Arial,sans-serif;color:var(--teal);text-decoration:underline;margin:2px 0 8px;padding:4px 0}
+.back.bottom{margin-top:14px}
+.intro{color:var(--grey);font-size:14px;margin:4px 0 6px}
+.item{padding:8px 0 8px;border-bottom:1px solid var(--rule)}
+.item:last-child{border-bottom:1px solid var(--rule)}
+.item .t{font:700 17px/1.3 Montserrat,Arial,sans-serif;color:var(--teal);margin:0 0 2px}
+.item .t a{color:var(--teal)}
+.item .t .s{font-weight:500;font-size:15px}
+.item .l{color:var(--grey);font-size:14px;margin:1px 0}
+.item .l b{color:var(--asphalt)}
+.home .item .t{font-size:18px}
+a.row{display:block;text-decoration:none;color:inherit;padding:2px 0}
+a.row .t{text-decoration:underline}
+.status{font:500 12px Montserrat,Arial,sans-serif;color:var(--grey);text-align:center;margin:10px 0 0}
+.status .off{color:#b35c00}
+.install{margin:12px 0 0;padding:10px 12px;border:1px solid var(--teal);border-radius:8px;font:500 14px/1.4 Montserrat,Arial,sans-serif;color:var(--navy);background:#EEF7F7}
+.install button{font:700 14px Montserrat,Arial,sans-serif;background:var(--teal);color:#fff;border:0;border-radius:6px;padding:8px 12px;margin-top:6px}
+.install .x{float:right;background:none;color:var(--grey);padding:0 0 0 8px;margin:0;font-size:18px;line-height:1}
+@media (prefers-reduced-motion:no-preference){main{animation:fade .15s ease-out}}
+@keyframes fade{from{opacity:.4}to{opacity:1}}
+[hidden]{display:none!important}
