@@ -1,6 +1,6 @@
 // Start Here app service worker: keeps the app usable offline.
 // Bump VERSION whenever app files change so phones pick up the new design.
-var VERSION = 'start-here-v3';
+var VERSION = 'start-here-v4';
 var SHELL = [
   './', 'index.html', 'styles.css', 'app.js', 'config.js', 'data.json', 'manifest.webmanifest',
   'banner.jpg', 'footer.jpg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'
@@ -35,18 +35,14 @@ self.addEventListener('fetch', function (e) {
   // Only our own files from here on; the live feed is handled by the page itself.
   if (url.origin !== self.location.origin) return;
 
-  // Pages and data: network first so edits show up, cached copy when offline.
-  if (req.mode === 'navigate' || url.pathname.endsWith('data.json') || url.pathname.endsWith('config.js')) {
-    e.respondWith(fetch(req).then(function (res) {
+  // Our own files: network first (so updates show up right away), saved copy when offline.
+  e.respondWith(fetch(req, { cache: 'no-cache' }).then(function (res) {
+    if (res.ok) {
       var copy = res.clone();
       caches.open(VERSION).then(function (c) { c.put(req.mode === 'navigate' ? 'index.html' : req, copy); });
-      return res;
-    }).catch(function () {
-      return caches.match(req.mode === 'navigate' ? 'index.html' : req);
-    }));
-    return;
-  }
-
-  // Everything else (images, CSS, JS): cache first.
-  e.respondWith(caches.match(req).then(function (hit) { return hit || fetch(req); }));
+    }
+    return res;
+  }).catch(function () {
+    return caches.match(req.mode === 'navigate' ? 'index.html' : req, { ignoreSearch: true });
+  }));
 });
