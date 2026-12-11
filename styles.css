@@ -10,8 +10,8 @@ img.footerband{margin-top:18px}
 .titleband{margin:6px 0 8px;padding:9px 10px;background:var(--teal);color:#fff;text-align:center;
   font:700 20px/1.25 Montserrat,Arial,sans-serif;border-bottom:4px solid var(--yellow)}
 a{color:var(--teal)}
-.back{display:inline-block;font:700 14px Montserrat,Arial,sans-serif;color:var(--teal);text-decoration:underline;margin:2px 0 8px;padding:4px 0}
-.back.bottom{margin-top:14px}
+.back{display:inline-block;font:700 16px Montserrat,Arial,sans-serif;color:var(--teal);text-decoration:none;margin:0 0 6px;padding:6px 10px 6px 0;min-height:36px}
+.bannerlink{display:block}
 .intro{color:var(--grey);font-size:14px;margin:4px 0 6px}
 .item{padding:8px 0 8px;border-bottom:1px solid var(--rule)}
 .item:last-child{border-bottom:1px solid var(--rule)}

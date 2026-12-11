@@ -62,7 +62,7 @@
     document.title = home ? (data.title || 'Start Here') : page.title + ' · ' + (data.title || 'Start Here');
     $('content').className = home ? 'home' : 'page';
     $('content').innerHTML = renderPage(page, home);
-    $('back').hidden = home; $('back2').hidden = home;
+    $('back').hidden = home;
     if (!m || !m.restored) window.scrollTo(0, 0);
   }
 
