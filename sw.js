@@ -1,9 +1,9 @@
 // Start Here app service worker: keeps the app usable offline.
 // Bump VERSION whenever app files change so phones pick up the new design.
-var VERSION = 'start-here-v1';
+var VERSION = 'start-here-v2';
 var SHELL = [
   './', 'index.html', 'styles.css', 'app.js', 'config.js', 'data.json', 'manifest.webmanifest',
-  'img/banner.jpg', 'img/footer.jpg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'
+  'banner.jpg', 'footer.jpg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'
 ];
 
 self.addEventListener('install', function (e) {
